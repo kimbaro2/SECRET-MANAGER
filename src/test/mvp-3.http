@@ -1,0 +1,12 @@
+@vault = https://127.0.0.1:8200
+@mount = cert
+@role = ss-cmss
+
+### Vault 인증서 로그인
+# TLS 클라이언트 인증서로 호출한다. 본문은 role 이름만 담는다.
+POST {{vault}}/v1/auth/{{mount}}/login
+Content-Type: application/json
+
+{
+  "name": "{{role}}"
+}

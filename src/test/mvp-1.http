@@ -1,0 +1,8 @@
+@host = http://127.0.0.1:8080
+
+### 루트 수신
+GET {{host}}/
+
+### JSON 수신
+GET {{host}}/json/kotlinx-serialization
+Accept: application/json

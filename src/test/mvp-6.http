@@ -1,0 +1,62 @@
+# vault.sshKeyType: ed25519
+# vault.ssh
+# ems-ssh  : ems@121.124.125.219
+# vvis-ssh : vvis@121.124.125.219
+# sms-ssh  : sms@121.124.125.211, sms@121.124.125.212
+# 키 쌍은 WSM이 만든다. 응답의 private_key 와 signed_key 로 클라이언트가 접속한다.
+
+@host = http://127.0.0.1:8080
+@requestId = 00000000-0000-0000-0000-000000000006
+
+### JWT
+POST {{host}}/api/v1/auth/token
+Content-Type: application/json
+X-Request-Id: {{requestId}}
+
+{
+  "client_id": "witcom"
+}
+
+> {%
+client.global.set("jwt", response.body.token);
+%}
+
+### ems-ssh
+POST {{host}}/api/v1/ssh-certificates
+Authorization: Bearer {{jwt}}
+Content-Type: application/json
+X-Request-Id: {{requestId}}
+
+{
+  "target": "ems@121.124.125.219"
+}
+
+### vvis-ssh
+POST {{host}}/api/v1/ssh-certificates
+Authorization: Bearer {{jwt}}
+Content-Type: application/json
+X-Request-Id: {{requestId}}
+
+{
+  "target": "vvis@121.124.125.219"
+}
+
+### sms-ssh 211
+POST {{host}}/api/v1/ssh-certificates
+Authorization: Bearer {{jwt}}
+Content-Type: application/json
+X-Request-Id: {{requestId}}
+
+{
+  "target": "sms@121.124.125.211"
+}
+
+### sms-ssh 212
+POST {{host}}/api/v1/ssh-certificates
+Authorization: Bearer {{jwt}}
+Content-Type: application/json
+X-Request-Id: {{requestId}}
+
+{
+  "target": "sms@121.124.125.212"
+}

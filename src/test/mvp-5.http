@@ -1,0 +1,69 @@
+#path "secret/data/cmss-db"      { capabilities = ["read"] }
+#path "secret/data/altibase-db"  { capabilities = ["read"] }
+#path "secret/data/mariadb-db"   { capabilities = ["read"] }
+#path "secret/data/postgres-db"  { capabilities = ["read"] }
+
+
+
+@host = http://127.0.0.1:8080
+
+### KV 스냅샷 등록
+POST {{host}}/api/v1/secrets/kv
+Authorization: Bearer {{jwt}}
+Content-Type: application/json
+
+{
+  "kv_path": "cmss-db"
+}
+
+### KV 스냅샷 조회
+GET {{host}}/api/v1/secrets/kv/cmss-db
+Authorization: Bearer {{jwt}}
+
+### KV 목록 조회
+GET {{host}}/api/v1/secrets/kv
+Authorization: Bearer {{jwt}}
+
+### KV 저장, 맨 초기.
+POST {{host}}/api/v1/secrets/kv/cmss-db
+Authorization: Bearer {{jwt}}
+Content-Type: application/json
+
+{
+  "A": {
+    "A": "123",
+    "B": "456",
+    "C": "789",
+    "D": "101112",
+    "E": "131415",
+    "F": "161718"
+  }
+}
+
+### KV 교체
+PUT {{host}}/api/v1/secrets/kv/cmss-db
+Authorization: Bearer {{jwt}}
+Content-Type: application/json
+
+{
+  "A": {
+    "A": "123",
+    "B": "456",
+    "C": "789",
+    "D": "101112",
+    "E": "131415",
+    "F": "161718"
+  },
+  "B": {
+    "A": "123",
+    "B": "456",
+    "C": "789",
+    "D": "101112",
+    "E": "131415",
+    "F": "161718"
+  }
+}
+
+### KV 삭제
+DELETE {{host}}/api/v1/secrets/kv/mariadb-db
+Authorization: Bearer {{jwt}}

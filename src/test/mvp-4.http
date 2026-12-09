@@ -1,0 +1,7 @@
+@host = http://127.0.0.1:8080
+@requestId = 00000000-0000-0000-0000-000000000004
+
+### 인증된 Client와 허용 resource_ref
+GET {{host}}/api/v1/auth/client
+Authorization: Bearer {{jwt}}
+X-Request-Id: {{requestId}}

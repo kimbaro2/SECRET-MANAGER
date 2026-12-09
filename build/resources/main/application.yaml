@@ -1,0 +1,64 @@
+ktor:
+  deployment:
+    port: 8080
+  application:
+    modules:
+      - kr.co.SerializationKt.configureSerialization
+      - kr.co.SecurityKt.configureSecurity
+      - kr.co.route.RoutingKt.configureRouting
+
+# 랩용 화면. true 이면 같은 HTTP 포트에 /swagger 를 연다.
+# 클라이언트 API 를 호출할 수 있다. 대상 서버 SSH 세션은 열지 않는다.
+swagger:
+  enabled: true
+
+vault:
+  # 호스트:포트. 클러스터가 여러 대면 쉼표로 나눈다. IP 가 다르면 클러스터가 다르고 포트는 같아도 된다.
+  address: "127.0.0.1:8200,127.0.0.1:8210"
+  # Vault 관리자와 정의해야 함. Cert Auth 마운트와 role 이름.
+  mount: cert
+  role: ss-cmss
+  # SSH 키 쌍 암호 방식. ed25519, rsa, ecdsa-p256.
+  sshKeyType: ed25519
+  # Vault 관리자와 정의해야 함. SSH 시크릿 엔진. role 마다 mount와 계정@호스트를 둔다.
+  # 서명은 schedule.vault_ssh 가 하고 API 는 서빙 맵만 읽는다. Vault SSH ttl 은 스케줄 주기보다 길어야 순단을 가린다.
+  ssh:
+    - role: ems-ssh
+      mount: ssh
+      hosts:
+        - ems@121.124.125.219
+    - role: vvis-ssh
+      mount: ssh
+      hosts:
+        - vvis@121.124.125.219
+    - role: sms-ssh
+      mount: ssh
+      hosts:
+        - sms@121.124.125.211
+        - sms@121.124.125.212
+  # Vault 관리자와 정의해야 함. Secret Zero 발급 마운트.
+  pkiMount: pki_int
+  # 인증서 갱신. 수명의 이 비율이 지나면 my-cert.pem 과 my-key.pem 을 재발급한다.
+  # 인증서 TTL 은 PKI role 의 ttl=31536000(365일)이다. 발급 요청에는 ttl 을 보내지 않는다.
+  renewPercent: 70
+
+  # 토큰 갱신. 남은 시간(s)이 이 값 이하이면 로그인 API 를 다시 호출한다.
+  # 토큰 TTL 은 로그인 응답의 lease_duration 이다. Cert Auth role 은 token_ttl=1h.
+  tokenRenewBeforeSeconds: 3560
+
+  # 인증서 수명, 노드 상태(/v1/sys/health), 클러스터별 토큰 만료를 이 주기(s)마다 각자 확인한다.
+  checkIntervalSeconds: 60
+  # SSH 서빙 맵 갱신 주기(s). checkIntervalSeconds 와 따로 둔다. Vault SSH ttl 보다 짧아야 한다.
+  sshRefreshIntervalSeconds: 18
+
+  # Vault 관리자에게 받아야 함. Vault TLS 검증 CA, Cert Auth 클라이언트 인증서와 개인키.
+  caPath: "C:/work/vault-lab/certs/vault-ca.crt"
+  certPath: "C:/work/vault-lab/certs/my-cert.pem"
+  keyPath: "C:/work/vault-lab/certs/my-key.pem"
+  # 필수 검증 4번: 최초 적용 이후 pem 을 사람이 다시 넣지 않는다.
+  # true 이면 활성 pem 이 삭제되었거나 기동 시 없을 때 보관본으로 되돌린 뒤 재발급한다.
+  # 보관 경로는 활성 파일과 다르게 두어, 활성 pem 만 지운 경우에 대비한다.
+  replaceMissingPem: true
+  custodyCertPath: "C:/work/vault-lab/certs/custody/my-cert.pem"
+  custodyKeyPath: "C:/work/vault-lab/certs/custody/my-key.pem"
+  # KV 경로는 WSM 코드가 제한하지 않는다. 접근 범위는 Vault role 정책이 결정한다.

@@ -1,0 +1,7 @@
+@host = http://127.0.0.1:8080
+@requestId = 00000000-0000-0000-0000-000000000007
+
+### 감사 조회
+GET {{host}}/api/v1/audit-logs
+Authorization: Bearer {{jwt}}
+X-Request-Id: {{requestId}}

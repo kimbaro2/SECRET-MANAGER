@@ -1,0 +1,34 @@
+@host = http://127.0.0.1:8080
+@requestId = 00000000-0000-0000-0000-000000000002
+
+### JWT 발급
+POST {{host}}/api/v1/auth/token
+Content-Type: application/json
+X-Request-Id: {{requestId}}
+
+{
+  "client_id": "witcom"
+}
+
+> {%
+client.global.set("jwt", response.body.token);
+%}
+
+### 등록되지 않은 Client
+POST {{host}}/api/v1/auth/token
+Content-Type: application/json
+X-Request-Id: {{requestId}}
+
+{
+  "client_id": "unknown"
+}
+
+### JWT 없음
+GET {{host}}/api/v1/auth/client
+X-Request-Id: {{requestId}}
+
+### JWT 포함
+# 위의 JWT 발급을 먼저 실행한다. 응답 token 이 {{jwt}} 에 들어간다.
+GET {{host}}/api/v1/auth/client
+Authorization: Bearer {{jwt}}
+X-Request-Id: {{requestId}}

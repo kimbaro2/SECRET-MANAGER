@@ -1,0 +1,367 @@
+openapi: 3.0.3
+info:
+  title: WSM 클라이언트 API
+  version: "0.2"
+  description: |
+    클라이언트가 WSM에 보내는 HTTP API입니다.
+    토큰 발급 뒤 Authorize에 JWT만 넣습니다. Swagger가 Bearer를 붙입니다.
+    SSH 인증서 API는 HMEM 서빙 맵의 private_key와 signed_key를 반환합니다.
+    이 호출은 대상 서버로 SSH 세션을 열지 않습니다.
+servers:
+  - url: /
+tags:
+  - name: auth
+    description: JWT
+  - name: kv
+    description: KV 시크릿
+  - name: ssh
+    description: SSH 사용자 인증서. 세션은 열지 않습니다.
+paths:
+  /api/v1/auth/token:
+    post:
+      tags: [auth]
+      operationId: issueToken
+      summary: JWT 발급
+      description: 등록된 Client ID로 JWT를 발급합니다. Authorization은 없습니다. Vault와 HMEM을 쓰지 않습니다.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TokenRequest"
+            example:
+              client_id: witcom
+      responses:
+        "200":
+          description: 발급된 JWT
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TokenResponse"
+        "400":
+          $ref: "#/components/responses/Empty"
+        "401":
+          $ref: "#/components/responses/Empty"
+  /api/v1/auth/client:
+    get:
+      tags: [auth]
+      operationId: currentClient
+      summary: 인증된 Client
+      description: JWT의 sub를 반환합니다. 쿼리 client_id가 있어도 sub를 반환합니다.
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Client ID
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientResponse"
+              example:
+                client_id: witcom
+        "401":
+          $ref: "#/components/responses/Empty"
+  /api/v1/secrets/kv:
+    get:
+      tags: [kv]
+      operationId: listKvPaths
+      summary: KV 경로 목록
+      description: Vault에 있는 kv_path 목록입니다. Secret 값은 넣지 않습니다. Vault를 읽지 못하면 HMEM 목록으로 대신하지 않습니다.
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: 경로 목록
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KvPathListResponse"
+              example:
+                kv_paths: ["cmss-db", "mariadb-db"]
+        "401":
+          $ref: "#/components/responses/Empty"
+        "403":
+          $ref: "#/components/responses/Empty"
+        "503":
+          $ref: "#/components/responses/Empty"
+    post:
+      tags: [kv]
+      operationId: registerKv
+      summary: KV를 HMEM에 등록
+      description: 요청한 kv_path를 Vault에서 읽어 HMEM에 등록합니다. 응답에는 경로만 넣습니다.
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/KvReadRequest"
+            example:
+              kv_path: cmss-db
+      responses:
+        "200":
+          description: 등록된 경로
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KvPathResponse"
+              example:
+                kv_path: cmss-db
+        "400":
+          $ref: "#/components/responses/Empty"
+        "401":
+          $ref: "#/components/responses/Empty"
+        "404":
+          $ref: "#/components/responses/Empty"
+        "503":
+          $ref: "#/components/responses/Empty"
+  /api/v1/secrets/kv/{kv_path}:
+    parameters:
+      - $ref: "#/components/parameters/KvPath"
+    get:
+      tags: [kv]
+      operationId: readKvSnapshot
+      summary: HMEM의 KV 조회
+      description: HMEM의 KV 스냅샷만 읽습니다. 이 요청에서 Vault를 호출하지 않습니다.
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: 스냅샷
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KvSnapshotResponse"
+              example:
+                kv_path: cmss-db
+                data:
+                  id: db-user
+                  pw: db-pass
+        "400":
+          $ref: "#/components/responses/Empty"
+        "401":
+          $ref: "#/components/responses/Empty"
+        "404":
+          $ref: "#/components/responses/Empty"
+    post:
+      tags: [kv]
+      operationId: createKv
+      summary: KV 생성
+      description: Vault에 새 KV를 만들고, 성공하면 HMEM에 upsert합니다. 요청 본문 전체가 Vault data입니다. 응답에는 경로만 넣습니다.
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/KvData"
+            example:
+              id: db-user
+              pw: db-pass
+              options:
+                pool: 4
+      responses:
+        "201":
+          description: 생성된 경로
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KvPathResponse"
+              example:
+                kv_path: cmss-db
+        "400":
+          $ref: "#/components/responses/Empty"
+        "401":
+          $ref: "#/components/responses/Empty"
+        "403":
+          $ref: "#/components/responses/Empty"
+        "409":
+          $ref: "#/components/responses/Empty"
+        "503":
+          $ref: "#/components/responses/Empty"
+    put:
+      tags: [kv]
+      operationId: replaceKv
+      summary: KV 교체
+      description: Vault의 KV를 전체 교체하고, 성공하면 HMEM에 upsert합니다. 응답에는 경로만 넣습니다.
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/KvData"
+            example:
+              id: db-user
+              pw: db-pass
+      responses:
+        "200":
+          description: 교체된 경로
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KvPathResponse"
+              example:
+                kv_path: cmss-db
+        "400":
+          $ref: "#/components/responses/Empty"
+        "401":
+          $ref: "#/components/responses/Empty"
+        "403":
+          $ref: "#/components/responses/Empty"
+        "404":
+          $ref: "#/components/responses/Empty"
+        "503":
+          $ref: "#/components/responses/Empty"
+    delete:
+      tags: [kv]
+      operationId: deleteKv
+      summary: KV 삭제
+      description: Vault의 KV를 삭제하고, 성공하면 HMEM에서 제거합니다. 이미 없는 경로도 성공입니다. 응답에는 경로만 넣습니다.
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: 삭제된 경로
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KvPathResponse"
+              example:
+                kv_path: cmss-db
+        "400":
+          $ref: "#/components/responses/Empty"
+        "401":
+          $ref: "#/components/responses/Empty"
+        "403":
+          $ref: "#/components/responses/Empty"
+        "503":
+          $ref: "#/components/responses/Empty"
+  /api/v1/ssh-certificates:
+    post:
+      tags: [ssh]
+      operationId: readSshCertificate
+      summary: SSH 사용자 인증서 조회
+      description: |
+        HMEM SSH 서빙 맵만 읽습니다. 이 요청에서 Vault를 호출하지 않습니다.
+        target은 vault.ssh에 있는 계정@호스트여야 합니다.
+        응답의 private_key와 signed_key로 클라이언트가 따로 접속합니다.
+        WSM은 대상 서버로 SSH 세션을 열지 않습니다.
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SshCertificateRequest"
+            example:
+              target: ems@10.0.0.1
+      responses:
+        "200":
+          description: 서빙 맵의 개인키와 서명된 인증서
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SshCertificateResponse"
+        "400":
+          $ref: "#/components/responses/Empty"
+        "401":
+          $ref: "#/components/responses/Empty"
+        "403":
+          $ref: "#/components/responses/Empty"
+        "503":
+          $ref: "#/components/responses/Empty"
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: IF-C-01이 발급한 JWT. 토큰 값만 넣습니다.
+  parameters:
+    KvPath:
+      name: kv_path
+      in: path
+      required: true
+      description: 슬래시와 .. 가 없는 한 구간
+      schema:
+        type: string
+        example: cmss-db
+  responses:
+    Empty:
+      description: 본문 없음
+  schemas:
+    TokenRequest:
+      type: object
+      required: [client_id]
+      properties:
+        client_id:
+          type: string
+          description: 등록된 Client ID. 앞뒤 공백은 버립니다.
+    TokenResponse:
+      type: object
+      required: [token]
+      properties:
+        token:
+          type: string
+    ClientResponse:
+      type: object
+      required: [client_id]
+      properties:
+        client_id:
+          type: string
+    KvPathListResponse:
+      type: object
+      required: [kv_paths]
+      properties:
+        kv_paths:
+          type: array
+          items:
+            type: string
+    KvReadRequest:
+      type: object
+      required: [kv_path]
+      properties:
+        kv_path:
+          type: string
+    KvPathResponse:
+      type: object
+      required: [kv_path]
+      properties:
+        kv_path:
+          type: string
+    KvData:
+      type: object
+      additionalProperties: true
+      description: Vault data로 그대로 저장하는 JSON 객체. 최상위가 객체가 아니면 400입니다.
+    KvSnapshotResponse:
+      type: object
+      required: [kv_path, data]
+      properties:
+        kv_path:
+          type: string
+        data:
+          $ref: "#/components/schemas/KvData"
+    SshCertificateRequest:
+      type: object
+      required: [target]
+      properties:
+        target:
+          type: string
+          description: 계정@호스트. 계정과 호스트는 비어 있으면 안 됩니다.
+          example: ems@10.0.0.1
+    SshCertificateResponse:
+      type: object
+      required: [private_key, signed_key]
+      properties:
+        private_key:
+          type: string
+          description: OpenSSH 개인키. 로그에 남기지 않습니다.
+        signed_key:
+          type: string
+          description: Vault가 서명한 SSH 사용자 인증서.

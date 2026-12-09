@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="kr.co.ServerTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-08T07:29:51.668Z" hostname="DESKTOP-0OV0HOR" time="1.148">
+  <properties/>
+  <testcase name="swagger 를 켜면 화면과 명세가 열린다" classname="kr.co.ServerTest" time="1.1"/>
+  <testcase name="test root endpoint" classname="kr.co.ServerTest" time="0.048"/>
+  <system-out><![CDATA[2026-12-08 16:29:52.416 INFO  [-|-] io.ktor.test - No ktor.deployment.watch patterns specified, automatic reload is not active.
+2026-12-08 16:29:52.642 INFO  [-|-] io.ktor.test - Application started in 0.243 seconds.
+2026-12-08 16:29:52.644 INFO  [-|-] io.ktor.test - Responding at http://localhost:80
+2026-12-08 16:29:52.644 INFO  [-|-] io.ktor.test - Responding at https://localhost:443
+2026-12-08 16:29:52.773 INFO  [-|-] io.ktor.test - No ktor.deployment.watch patterns specified, automatic reload is not active.
+2026-12-08 16:29:52.797 INFO  [-|-] io.ktor.test - Application started in 0.024 seconds.
+2026-12-08 16:29:52.798 INFO  [-|-] io.ktor.test - Responding at http://localhost:80
+2026-12-08 16:29:52.798 INFO  [-|-] io.ktor.test - Responding at https://localhost:443
+2026-12-08 16:29:52.811 INFO  [7652bbe2-7356-46a2-a4cd-074ec0b50c36|localhost] kr.co.http.AccessLog - HTTP GET / clientIp=localhost status=200 elapsedMs=6
+2026-12-08 16:29:52.815 INFO  [b4acc43e-5bba-41b6-b36c-d6f02d8976ab|localhost] kr.co.http.AccessLog - HTTP GET /swagger clientIp=localhost status=404 elapsedMs=1
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
