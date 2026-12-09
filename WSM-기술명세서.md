@@ -641,15 +641,15 @@ Vault가 없어도 HTTP 수신은 연다. KV 조회와 SSH 인증서 API는 캐�
 
 | 항목 | 규격 |
 |---|---|
-| 런타임 | JDK 21 |
-| 엔진 | Ktor `embeddedServer(CIO)`. 가상 스레드는 쓰지 않는다 |
+| 런타임 | JDK 25 |
+| 엔진 | Spring Boot 내장 Tomcat. 요청 처리와 스케줄은 가상 스레드에서 돈다 |
 | 수신 | HTTP. mTLS 없음. 구현 포트는 8080이다. AGR-09, 협의 필요 |
 | 스웨거 | 절 4의 접속. `swagger.enabled`가 참이면 같은 포트의 `/swagger`. 로그는 `Responding at` 다음 줄 |
 | 힙 | `-Xms256m -Xmx256m`, G1 |
 | 메타스페이스 | `-XX:MaxMetaspaceSize=128m` |
 | 다이렉트 메모리 | `-XX:MaxDirectMemorySize=64m` |
 | OOM | `-XX:-HeapDumpOnOutOfMemoryError`. 힙 덤프를 남기지 않는다 |
-| 기동 | `./gradlew run`. 메인 클래스는 `kr.co.MainKt` |
+| 기동 | `./gradlew bootRun`. 메인 클래스는 `kr.co.Main` |
 | 설정 | `application.yaml`의 `vault`. 사이트 주소는 코드에 두지 않는다 |
 | 저장 | HMEM만 사용한다. SQLite, H2, Redis, 시크릿 파일을 쓰지 않는다 |
 | 프로세스 | 둘 이상이면 HMEM과 JWT 서명 키가 프로세스마다 다르다 |

@@ -1,11 +1,12 @@
-ktor:
-  deployment:
-    port: 8080
-  application:
-    modules:
-      - kr.co.SerializationKt.configureSerialization
-      - kr.co.SecurityKt.configureSecurity
-      - kr.co.route.RoutingKt.configureRouting
+server:
+  port: 8080
+
+spring:
+  threads:
+    virtual:
+      enabled: true
+  jackson:
+    use-jackson2-defaults: true
 
 # 랩용 화면. true 이면 같은 HTTP 포트에 /swagger 를 연다.
 # 클라이언트 API 를 호출할 수 있다. 대상 서버 SSH 세션은 열지 않는다.

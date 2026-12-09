@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="kr.co.RuntimeReportTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-09T01:41:38.506Z" hostname="DESKTOP-0OV0HOR" time="0.013">
+  <properties/>
+  <testcase name="클러스터가_둘이면_노드와_토큰_수명을_주소별로_남긴다()" classname="kr.co.RuntimeReportTest" time="0.004"/>
+  <testcase name="상태_블록에_풀과_스케줄러와_인증서_일수가_들어간다()" classname="kr.co.RuntimeReportTest" time="0.0"/>
+  <testcase name="등록한_스케줄러는_시작_순서대로_생존_상태에_들어간다()" classname="kr.co.RuntimeReportTest" time="0.004"/>
+  <testcase name="스케줄러_생존이나_인증서_일수가_바뀌면_다시_남긴다()" classname="kr.co.RuntimeReportTest" time="0.001"/>
+  <testcase name="CPU_표본이_없으면_칸만_비운다()" classname="kr.co.RuntimeReportTest" time="0.0"/>
+  <testcase name="살아있는_스레드_수가_바뀌면_다시_남긴다()" classname="kr.co.RuntimeReportTest" time="0.0"/>
+  <testcase name="힙이_10MB_미만으로_움직이면_다시_남기지_않는다()" classname="kr.co.RuntimeReportTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

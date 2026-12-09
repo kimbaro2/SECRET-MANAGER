@@ -14,7 +14,7 @@
 - 이후 요청은 `Authorization: Bearer {JWT}`가 없으면 거부한다.
 - Client ID는 `witcom` 하나다. app{N}이 이 값을 같이 쓴다. JWT 클레임에서 읽고, Body의 `client_id`, `server_id`, `service_id`는 권한 근거로 쓰지 않는다.
 - 등록되지 않은 Client의 발급을 막고, 만료된 JWT를 거부한다.
-- 검증과 라우팅은 호출 코루틴 하나에서 이어진다.
+- 검증과 라우팅은 요청을 받은 가상 스레드 하나에서 이어진다.
 - 서명 키와 토큰을 로그에 남기지 않는다.
 - WSM이 재시작되면 app{N}은 `POST /auth/token`으로 JWT를 다시 받는다.
 

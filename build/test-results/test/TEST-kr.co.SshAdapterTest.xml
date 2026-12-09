@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="kr.co.SshAdapterTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-09T01:41:39.660Z" hostname="DESKTOP-0OV0HOR" time="0.058">
+  <properties/>
+  <testcase name="Vault_400은_role과_오류_문장을_로그에_남기고_서빙_맵은_유지한다()" classname="kr.co.SshAdapterTest" time="0.058"/>
+  <system-out><![CDATA[2026-12-09 10:41:39.718 WARN  [3c84c1ca-e00f-44bb-8250-d71d1f61f2d3|-] kr.co.domains.adapter.SshAdapter - SSH 서명에 실패했습니다. role=ems-ssh HTTP 400. unknown role: ems-ssh
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

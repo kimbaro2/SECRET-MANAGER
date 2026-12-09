@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="kr.co.AuthTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-09T01:41:37.667Z" hostname="DESKTOP-0OV0HOR" time="0.839">
+  <properties/>
+  <testcase name="kv_값은_메모리에_있는_항목만_반환한다()" classname="kr.co.AuthTest" time="0.289"/>
+  <testcase name="KV_CRUD를_마치고_경로만_조회한다()" classname="kr.co.AuthTest" time="0.084"/>
+  <testcase name="등록된_Client는_JWT를_받고_그_클레임으로_조회된다()" classname="kr.co.AuthTest" time="0.044"/>
+  <testcase name="목록_조회는_Vault에_있는_전체_경로를_반환한다()" classname="kr.co.AuthTest" time="0.045"/>
+  <testcase name="만료된_JWT는_거부한다()" classname="kr.co.AuthTest" time="0.04"/>
+  <testcase name="kv_path_목록은_값_없이_반환한다()" classname="kr.co.AuthTest" time="0.046"/>
+  <testcase name="kv_path_목록은_JWT_없이_거부한다()" classname="kr.co.AuthTest" time="0.035"/>
+  <testcase name="SSH_서명은_서빙_맵의_개인키와_인증서를_반환한다()" classname="kr.co.AuthTest" time="0.053"/>
+  <testcase name="Vault_연결_실패는_503으로_전한다()" classname="kr.co.AuthTest" time="0.037"/>
+  <testcase name="JWT가_없으면_거부한다()" classname="kr.co.AuthTest" time="0.032"/>
+  <testcase name="재시작으로_바뀐_서명_키는_이전_JWT를_거부한다()" classname="kr.co.AuthTest" time="0.002"/>
+  <testcase name="Vault_목록_조회가_실패하면_메모리로_덮지_않고_실패를_전한다()" classname="kr.co.AuthTest" time="0.035"/>
+  <testcase name="등록되지_않은_Client는_발급되지_않는다()" classname="kr.co.AuthTest" time="0.034"/>
+  <testcase name="POST로_등록한_kv_path만_조회된다()" classname="kr.co.AuthTest" time="0.054"/>
+  <system-out><![CDATA[2026-12-09 10:41:37.711 INFO  [-|-] o.s.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 10:41:37.711 INFO  [-|-] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 10:41:37.712 INFO  [-|-] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 10:41:37.920 INFO  [eece4c6c-6f6a-44b7-85d0-43b781f773db|127.0.0.1] kr.co.http.AccessLog - HTTP POST /api/v1/auth/token clientIp=127.0.0.1 status=200 elapsedMs=205
+2026-12-09 10:41:37.954 INFO  [83c4bd5f-d3d1-4406-b28a-ceed1676f378|127.0.0.1] kr.co.http.AccessLog - HTTP GET /api/v1/secrets/kv/mariadb-db clientIp=127.0.0.1 status=200 elapsedMs=8
+2026-12-09 10:41:37.956 INFO  [e88d6f36-ca58-460e-ac11-1973b2eb1863|127.0.0.1] kr.co.http.AccessLog - HTTP GET /api/v1/secrets/kv/cmss-db clientIp=127.0.0.1 status=404 elapsedMs=0
+2026-12-09 10:41:37.957 INFO  [faf34fcc-c16a-40de-bda1-888aeb64460e|127.0.0.1] kr.co.http.AccessLog - HTTP GET /api/v1/secrets/kv/a..b clientIp=127.0.0.1 status=400 elapsedMs=0
+2026-12-09 10:41:38.004 INFO  [-|-] o.s.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 10:41:38.004 INFO  [-|-] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 10:41:38.004 INFO  [-|-] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-09 10:41:38.009 INFO  [cbd62f91-522d-4efa-baae-ac343067aa41|127.0.0.1] kr.co.http.AccessLog - HTTP POST /api/v1/auth/token clientIp=127.0.0.1 status=200 elapsedMs=3
+2026-12-09 10:41:38.017 INFO  [bb465bcf-c451-4360-ab66-835c4fb60b81|127.0.0.1] kr.co.http.AccessLog - HTTP POST /api/v1/secrets/kv/mariadb-db clientIp=127.0.0.1 status=201 elapsedMs=6
+2026-12-09 10:41:38.026 INFO  [7a322acc-2fc6-4f2c-9289-ae3e0587e648|127.0.0.1] kr.co.http.AccessLog - HTTP GET /api/v1/secrets/kv clientIp=127.0.0.1 status=200 elapsedMs=7
+2026-12-09 10:41:38.029 INFO  [f426df6a-598a-4d4e-b4f6-ff617eecd562|127.0.0.1] kr.co.http.AccessLog - HTTP PUT /api/v1/secrets/kv/mariadb-db clientIp=127.0.0.1 status=200 elapsedMs=2
+2026-12-09 10:41:38.034 INFO  [85a8a96a-c875-4241-b98d-5a4d9508cf9c|127.0.0.1] kr.co.http.AccessLog - HTTP GET /api/v1/secrets/kv/mariadb-db clientIp=127.0.0.1 status=200 elapsedMs=2
+2026-12-09 10:41:38.037 INFO  [34a4ad11-1140-4c38-a41e-145eb433ab07|127.0.0.1] kr.co.http.AccessLog - HTTP POST /api/v1/secrets/kv/mariadb-db clientIp=127.0.0.1 status=409 elapsedMs=2
+2026-12-09 10:41:38.039 INFO  [af15c2f8-976d-4e51-9caf-c1949f5485d6|127.0.0.1] kr.co.http.AccessLog - HTTP POST /api/v1/secrets/kv/empty-db clientIp=127.0.0.1 status=400 elapsedMs=0
+2026-12-09 10:41:38.041 INFO  [cfce3f21-16b9-49ae-8fcf-e1af9797eb2f|127.0.0.1] kr.co.http.AccessLog - HTTP DELETE /api/v1/secrets/kv/mariadb-db clientIp=127.0.0.1 status=200 elapsedMs=1
+2026-12-09 10:41:38.042 INFO  [44b71e18-02ba-4a12-b09c-5b0fe5bee6c6|127.0.0.1] kr.co.http.AccessLog - HTTP GET /api/v1/secrets/kv/mariadb-db clientIp=127.0.0.1 status=404 elapsedMs=0
+2026-12-09 10:41:38.076 INFO  [-|-] o.s.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 10:41:38.076 INFO  [-|-] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 10:41:38.077 INFO  [-|-] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-09 10:41:38.082 INFO  [6393673c-10e6-4eb1-911d-268ba54dae9c|127.0.0.1] kr.co.http.AccessLog - HTTP POST /api/v1/auth/token clientIp=127.0.0.1 status=200 elapsedMs=4
+2026-12-09 10:41:38.085 INFO  [19228163-2cfa-4fd0-8b68-0b833e38a902|127.0.0.1] kr.co.http.AccessLog - HTTP GET /api/v1/auth/client clientIp=127.0.0.1 status=200 elapsedMs=2
+2026-12-09 10:41:38.121 INFO  [-|-] o.s.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 10:41:38.121 INFO  [-|-] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 10:41:38.121 INFO  [-|-] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-09 10:41:38.125 INFO  [691682af-ae47-4346-9f0a-4902823a07df|127.0.0.1] kr.co.http.AccessLog - HTTP POST /api/v1/auth/token clientIp=127.0.0.1 status=200 elapsedMs=3
+2026-12-09 10:41:38.131 INFO  [494f89df-e7b8-4947-869d-6983b92a4aae|127.0.0.1] kr.co.http.AccessLog - HTTP GET /api/v1/secrets/kv clientIp=127.0.0.1 status=200 elapsedMs=3
+2026-12-09 10:41:38.168 INFO  [-|-] o.s.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 10:41:38.168 INFO  [-|-] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 10:41:38.168 INFO  [-|-] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-09 10:41:38.170 INFO  [53698511-fd16-4fa1-9fbc-bc46d1dd4c72|127.0.0.1] kr.co.http.AccessLog - HTTP GET / clientIp=127.0.0.1 status=200 elapsedMs=1
+2026-12-09 10:41:38.209 INFO  [-|-] o.s.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 10:41:38.209 INFO  [-|-] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 10:41:38.210 INFO  [-|-] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-09 10:41:38.215 INFO  [fc6234b4-2474-4779-a87a-6cdac7e70bfb|127.0.0.1] kr.co.http.AccessLog - HTTP POST /api/v1/auth/token clientIp=127.0.0.1 status=200 elapsedMs=4
+2026-12-09 10:41:38.218 INFO  [8c389d7b-21f0-42a3-aa71-5aa025dc901d|127.0.0.1] kr.co.http.AccessLog - HTTP GET /api/v1/secrets/kv clientIp=127.0.0.1 status=200 elapsedMs=1
+2026-12-09 10:41:38.252 INFO  [-|-] o.s.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 10:41:38.253 INFO  [-|-] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 10:41:38.253 INFO  [-|-] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-09 10:41:38.290 INFO  [-|-] o.s.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 10:41:38.290 INFO  [-|-] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 10:41:38.291 INFO  [-|-] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-09 10:41:38.296 INFO  [1a7f4c6f-400c-455d-8e5c-17d56ff1a669|127.0.0.1] kr.co.http.AccessLog - HTTP POST /api/v1/auth/token clientIp=127.0.0.1 status=200 elapsedMs=4
+2026-12-09 10:41:38.303 INFO  [7d915559-40ff-4999-b302-ff559a17521d|127.0.0.1] kr.co.http.AccessLog - HTTP POST /api/v1/ssh-certificates clientIp=127.0.0.1 status=200 elapsedMs=5
+2026-12-09 10:41:38.305 INFO  [8c8bc2ea-60f9-4591-abd1-3fda616740af|127.0.0.1] kr.co.http.AccessLog - HTTP POST /api/v1/ssh-certificates clientIp=127.0.0.1 status=200 elapsedMs=1
+2026-12-09 10:41:38.307 INFO  [2b632a74-bc57-4aa3-ae5c-352522a97949|127.0.0.1] kr.co.http.AccessLog - HTTP POST /api/v1/ssh-certificates clientIp=127.0.0.1 status=403 elapsedMs=0
+2026-12-09 10:41:38.339 INFO  [-|-] o.s.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 10:41:38.339 INFO  [-|-] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 10:41:38.340 INFO  [-|-] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 10:41:38.343 INFO  [18dd2f3b-61e3-41a9-a9b1-302514904fbd|127.0.0.1] kr.co.http.AccessLog - HTTP POST /api/v1/auth/token clientIp=127.0.0.1 status=200 elapsedMs=3
+2026-12-09 10:41:38.346 INFO  [323529f5-10be-4825-9910-5b4b89b862d7|127.0.0.1] kr.co.http.AccessLog - HTTP GET /api/v1/secrets/kv clientIp=127.0.0.1 status=503 elapsedMs=0
+2026-12-09 10:41:38.377 INFO  [-|-] o.s.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 10:41:38.378 INFO  [-|-] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 10:41:38.378 INFO  [-|-] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-09 10:41:38.410 INFO  [-|-] o.s.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 10:41:38.410 INFO  [-|-] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 10:41:38.411 INFO  [-|-] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-09 10:41:38.415 INFO  [8292f5bf-c8eb-4af5-982d-11b8eda91b11|127.0.0.1] kr.co.http.AccessLog - HTTP POST /api/v1/auth/token clientIp=127.0.0.1 status=200 elapsedMs=3
+2026-12-09 10:41:38.417 INFO  [36c28a19-09e3-4e3a-bc2b-0471497c4f44|127.0.0.1] kr.co.http.AccessLog - HTTP GET /api/v1/secrets/kv clientIp=127.0.0.1 status=403 elapsedMs=0
+2026-12-09 10:41:38.447 INFO  [-|-] o.s.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 10:41:38.447 INFO  [-|-] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 10:41:38.448 INFO  [-|-] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 10:41:38.451 INFO  [63836372-ae3f-4c66-82dc-b3e778338e04|127.0.0.1] kr.co.http.AccessLog - HTTP POST /api/v1/auth/token clientIp=127.0.0.1 status=401 elapsedMs=2
+2026-12-09 10:41:38.487 INFO  [-|-] o.s.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 10:41:38.487 INFO  [-|-] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 10:41:38.488 INFO  [-|-] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-09 10:41:38.492 INFO  [295e0cb5-c518-4fa8-a993-8b6fa495bd02|127.0.0.1] kr.co.http.AccessLog - HTTP POST /api/v1/auth/token clientIp=127.0.0.1 status=200 elapsedMs=3
+2026-12-09 10:41:38.499 INFO  [de85c44f-b496-45a4-a908-f53165889c29|127.0.0.1] kr.co.http.AccessLog - HTTP POST /api/v1/secrets/kv clientIp=127.0.0.1 status=200 elapsedMs=5
+2026-12-09 10:41:38.503 INFO  [217c438c-c848-4063-af51-d150666cdfb3|127.0.0.1] kr.co.http.AccessLog - HTTP GET /api/v1/secrets/kv clientIp=127.0.0.1 status=200 elapsedMs=2
+2026-12-09 10:41:38.505 INFO  [c92fef04-2f1a-4e52-b3ed-4a49509d3d76|127.0.0.1] kr.co.http.AccessLog - HTTP POST /api/v1/secrets/kv clientIp=127.0.0.1 status=400 elapsedMs=0
+2026-12-09 10:41:38.506 INFO  [26257c2e-a3db-44db-9fb6-9bfc683c8911|127.0.0.1] kr.co.http.AccessLog - HTTP POST /api/v1/secrets/kv clientIp=127.0.0.1 status=404 elapsedMs=0
+2026-12-09 10:41:38.506 INFO  [e368f4e7-2ef5-41f6-a6cf-951916cf6fbe|127.0.0.1] kr.co.http.AccessLog - HTTP POST /api/v1/secrets/kv clientIp=127.0.0.1 status=503 elapsedMs=0
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

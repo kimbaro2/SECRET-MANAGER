@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="kr.co.AccessLogTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-09T01:41:36.345Z" hostname="DESKTOP-0OV0HOR" time="1.265">
+  <properties/>
+  <testcase name="UUID가_아닌_요청_ID는_새_값으로_바꾼다()" classname="kr.co.AccessLogTest" time="1.146"/>
+  <testcase name="UUID_요청_ID는_그대로_응답에_돌려준다()" classname="kr.co.AccessLogTest" time="0.097"/>
+  <testcase name="캐시_조회_줄과_Vault_호출_줄을_구분한다()" classname="kr.co.AccessLogTest" time="0.003"/>
+  <testcase name="수신_줄은_첫_Vault_호출_직전에_한_번만_남긴다()" classname="kr.co.AccessLogTest" time="0.002"/>
+  <testcase name="줄바꿈이_섞인_요청_ID는_UUID로_보지_않는다()" classname="kr.co.AccessLogTest" time="0.001"/>
+  <system-out><![CDATA[2026-12-09 10:41:37.419 INFO  [-|-] o.s.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 10:41:37.423 INFO  [-|-] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 10:41:37.423 INFO  [-|-] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-09 10:41:37.492 INFO  [7cca8331-02ab-46f2-889b-40bad03ebcd2|127.0.0.1] kr.co.http.AccessLog - HTTP GET / clientIp=127.0.0.1 status=200 elapsedMs=38
+2026-12-09 10:41:37.592 INFO  [-|-] o.s.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 10:41:37.593 INFO  [-|-] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 10:41:37.594 INFO  [-|-] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 10:41:37.598 INFO  [4c32c83f-f430-41d2-b432-cf67ad7c1f1d|127.0.0.1] kr.co.http.AccessLog - HTTP GET / clientIp=127.0.0.1 status=200 elapsedMs=2
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

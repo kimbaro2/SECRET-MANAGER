@@ -2,7 +2,7 @@
 
 - 기준: `docs/vault_security_management_v0.2.md`, `동작-체크리스트.md`
 - 대상: `witcom-secret-manager`
-- 런타임: Ktor 3.6.2, CIO, JDK 25, 코루틴. 프로세스는 하나다.
+- 런타임: Spring Boot 4, 내장 Tomcat, JDK 25, 가상 스레드. 프로세스는 하나다.
 - MVP 1부터 3을 확인한 뒤에 MVP 4부터 진행한다.
 - 로그 암호화, Database Secrets Engine, PKI, Transit, SQLite, H2는 이 계획에 넣지 않는다.
 

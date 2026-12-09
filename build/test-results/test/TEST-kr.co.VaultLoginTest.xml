@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="kr.co.VaultLoginTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-09T01:41:39.880Z" hostname="DESKTOP-0OV0HOR" time="0.069">
+  <properties/>
+  <testcase name="로그인_실패_시_기존_토큰을_유지한다()" classname="kr.co.VaultLoginTest" time="0.002"/>
+  <testcase name="로그인_응답의_토큰과_만료_시각을_메모리에_둔다()" classname="kr.co.VaultLoginTest" time="0.0"/>
+  <testcase name="서로_다른_IP는_포트가_같아도_클러스터를_나눈다()" classname="kr.co.VaultLoginTest" time="0.0"/>
+  <testcase name="실패한_로그인은_다음_주기에도_호출된다()" classname="kr.co.VaultLoginTest" time="0.037"/>
+  <testcase name="Vault_주소와_인증서_경로는_application_yaml에서_읽는다()" classname="kr.co.VaultLoginTest" time="0.009"/>
+  <testcase name="빈_토큰과_만료_없는_응답은_거부한다()" classname="kr.co.VaultLoginTest" time="0.001"/>
+  <testcase name="로그인_실패_로그는_연결_실패와_HTTP_결과를_구분한다()" classname="kr.co.VaultLoginTest" time="0.001"/>
+  <testcase name="재발급_스케줄러와_로그인_스케줄러는_서로를_기다리지_않는다()" classname="kr.co.VaultLoginTest" time="0.013"/>
+  <testcase name="로그인_주소와_본문은_role_만_담는다()" classname="kr.co.VaultLoginTest" time="0.001"/>
+  <testcase name="토큰이_없거나_1분_안에_만료되면_다시_로그인한다()" classname="kr.co.VaultLoginTest" time="0.0"/>
+  <system-out><![CDATA[2026-12-09 10:41:39.881 INFO  [7fd42d3d-d71c-4af6-a7af-0cf1cc58382d|-] kr.co.domains.vault.VaultSession - Vault 로그인에 성공했습니다. 만료까지 3600초
+2026-12-09 10:41:39.881 WARN  [ea9f6ba1-5494-492d-bf54-f63f5d61e533|-] kr.co.domains.vault.VaultSession - Vault 로그인에 실패했습니다. 거부. 60초 뒤 다시 시도합니다
+2026-12-09 10:41:39.882 INFO  [39a6a0c9-990d-473d-a3bd-b9d8e46da452|-] kr.co.domains.vault.VaultSession - Vault 로그인에 성공했습니다. 만료까지 3600초
+2026-12-09 10:41:39.887 WARN  [61ab9024-2022-43ec-8865-7d1765bc030d|-] kr.co.domains.vault.VaultSession - Vault 로그인에 실패했습니다. 연결 실패. 60초 뒤 다시 시도합니다
+2026-12-09 10:41:39.919 INFO  [797abd1d-8be3-4819-ab30-f03ef3468ae7|-] kr.co.domains.vault.VaultSession - Vault 로그인에 성공했습니다. 만료까지 3600초
+2026-12-09 10:41:39.932 WARN  [5d9f9d15-dd54-471d-a6e8-e8e1d57b37d0|-] kr.co.domains.vault.VaultSession - Vault 로그인에 실패했습니다. 없음. 60초 뒤 다시 시도합니다
+2026-12-09 10:41:39.935 INFO  [cc672c9e-5ddf-4e0b-8e8f-250bbfa7bf89|-] kr.co.domains.vault.VaultSession - Vault 로그인에 성공했습니다. 만료까지 3600초
+2026-12-09 10:41:39.950 INFO  [2b40db37-a51d-4bf5-a67f-5e68a6ce1541|-] kr.co.domains.vault.VaultSession - Vault 로그인에 성공했습니다. 만료까지 3600초
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="kr.co.AdapterTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-09T01:41:37.612Z" hostname="DESKTOP-0OV0HOR" time="0.055">
+  <properties/>
+  <testcase name="목록은_Vault에서_가져오고_실패한_저장은_기존_값을_남긴다()" classname="kr.co.AdapterTest" time="0.05"/>
+  <testcase name="목록_조회는_메모리를_바꾸지_않는다()" classname="kr.co.AdapterTest" time="0.003"/>
+  <testcase name="Vault_성공_후에만_CRUD_결과를_메모리에_반영한다()" classname="kr.co.AdapterTest" time="0.001"/>
+  <system-out><![CDATA[2026-12-09 10:41:37.616 WARN  [8b2b9f34-a98b-4cb0-9bc7-5fce9c123a80|-] kr.co.domains.adapter.Adapter - KV 를 메모리에 저장하지 못했습니다. path=cmss-db 연결 실패
+2026-12-09 10:41:37.628 WARN  [7766000a-97ed-44e0-a61b-6aa358072f52|-] kr.co.domains.adapter.Adapter - KV 를 메모리에 저장하지 못했습니다. path=cmss-db 연결 실패
+2026-12-09 10:41:37.662 WARN  [63da5b40-1fc8-4adc-a433-3a31aba27208|-] kr.co.domains.adapter.Adapter - KV 를 메모리에 저장하지 못했습니다. path=cmss-db 연결 실패
+2026-12-09 10:41:37.664 WARN  [2c6bba12-b0f9-4d64-ada1-a35a8b807188|-] kr.co.domains.adapter.Adapter - KV 경로 목록을 가져오지 못했습니다. HTTP 403
+2026-12-09 10:41:37.666 WARN  [bb988a65-188b-45a6-b776-3e063b8b053a|-] kr.co.domains.adapter.Adapter - KV 경로 목록을 가져오지 못했습니다. Vault에 연결하지 못했습니다
+2026-12-09 10:41:37.667 WARN  [feb77b5e-8056-422a-85f7-76b4e386c415|-] kr.co.domains.adapter.Adapter - KV 를 생성하지 못했습니다. path=mariadb-db HTTP 400
+2026-12-09 10:41:37.667 WARN  [feb77b5e-8056-422a-85f7-76b4e386c415|-] kr.co.domains.adapter.Adapter - KV 를 갱신하지 못했습니다. path=mariadb-db HTTP 403
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="kr.co.VaultClusterTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-09T01:41:39.772Z" hostname="DESKTOP-0OV0HOR" time="0.108">
+  <properties/>
+  <testcase name="성능_대기는_읽고_대기_노드는_읽지_않는다()" classname="kr.co.VaultClusterTest" time="0.007"/>
+  <testcase name="활성_클러스터가_없으면_발급하지_않는다()" classname="kr.co.VaultClusterTest" time="0.002"/>
+  <testcase name="끊긴_노드도_로그인하고_연결_실패는_다음_클러스터로_넘긴다()" classname="kr.co.VaultClusterTest" time="0.002"/>
+  <testcase name="헬스상_다운이어도_로그인_주기는_시도하고_역할은_그대로다()" classname="kr.co.VaultClusterTest" time="0.0"/>
+  <testcase name="서명은_활성_노드의_캐시_토큰만_쓰고_로그인하지_않는다()" classname="kr.co.VaultClusterTest" time="0.039"/>
+  <testcase name="토큰이_없으면_로그인하지_않고_실패한다()" classname="kr.co.VaultClusterTest" time="0.001"/>
+  <testcase name="둘_다_활성이면_헬스_응답이_짧은_쪽을_먼저_고르고_캐시_토큰만_쓴다()" classname="kr.co.VaultClusterTest" time="0.049"/>
+  <testcase name="봉인은_SEALED_타임아웃은_LNGTIME_단절은_DOWN_이다()" classname="kr.co.VaultClusterTest" time="0.0"/>
+  <testcase name="목록은_성능_대기자도_읽고_쓰기는_활성_주소만_쓴다()" classname="kr.co.VaultClusterTest" time="0.003"/>
+  <testcase name="활성_클러스터만_토큰을_받고_응답_시간이_같으면_앞_주소를_고른다()" classname="kr.co.VaultClusterTest" time="0.002"/>
+  <testcase name="헬스는_상태_코드로_역할을_나누고_풀은_주소_수로_나눈다()" classname="kr.co.VaultClusterTest" time="0.0"/>
+  <system-out><![CDATA[2026-12-09 10:41:39.777 INFO  [338ffa41-736d-425a-877d-f3f19868f4c7|-] kr.co.domains.vault.VaultSession - Vault 로그인에 성공했습니다. 10.0.0.11:8200 만료까지 3600초
+2026-12-09 10:41:39.778 INFO  [338ffa41-736d-425a-877d-f3f19868f4c7|-] kr.co.domains.vault.VaultSession - Vault 로그인에 성공했습니다. 10.0.0.12:8200 만료까지 3600초
+2026-12-09 10:41:39.782 INFO  [e8b8223d-3fe6-4383-89eb-80d5d6a4afd1|-] kr.co.domains.vault.VaultSession - Vault 로그인에 성공했습니다. 10.0.0.11:8200 만료까지 3600초
+2026-12-09 10:41:39.782 INFO  [e8b8223d-3fe6-4383-89eb-80d5d6a4afd1|-] kr.co.domains.vault.VaultSession - Vault 로그인에 성공했습니다. 10.0.0.12:8200 만료까지 3600초
+2026-12-09 10:41:39.784 INFO  [726dea41-58b3-4195-9225-1f18731fe45a|-] kr.co.domains.vault.VaultSession - Vault 로그인에 성공했습니다. 10.0.0.13:8200 만료까지 3600초
+2026-12-09 10:41:39.822 INFO  [bc421c0f-22d0-4143-a573-4ca8f3cf7435|-] kr.co.domains.vault.VaultSession - Vault 로그인에 성공했습니다. 10.0.0.11:8200 만료까지 3600초
+2026-12-09 10:41:39.822 INFO  [bc421c0f-22d0-4143-a573-4ca8f3cf7435|-] kr.co.domains.vault.VaultSession - Vault 로그인에 성공했습니다. 10.0.0.12:8200 만료까지 3600초
+2026-12-09 10:41:39.873 INFO  [cd1ec9b1-8bc1-4d73-83c1-1b2a925f714a|-] kr.co.domains.vault.VaultSession - Vault 로그인에 성공했습니다. 10.0.0.11:8200 만료까지 3600초
+2026-12-09 10:41:39.873 INFO  [cd1ec9b1-8bc1-4d73-83c1-1b2a925f714a|-] kr.co.domains.vault.VaultSession - Vault 로그인에 성공했습니다. 10.0.0.12:8200 만료까지 3600초
+2026-12-09 10:41:39.875 INFO  [3590ae57-f222-4493-9292-157d12721c55|-] kr.co.domains.vault.VaultSession - Vault 로그인에 성공했습니다. 10.0.0.11:8200 만료까지 3600초
+2026-12-09 10:41:39.875 INFO  [3590ae57-f222-4493-9292-157d12721c55|-] kr.co.domains.vault.VaultSession - Vault 로그인에 성공했습니다. 10.0.0.12:8200 만료까지 3600초
+2026-12-09 10:41:39.878 INFO  [6eb1666d-6bda-4310-8e43-2919fe68512a|-] kr.co.domains.vault.VaultSession - Vault 로그인에 성공했습니다. 10.0.0.11:8200 만료까지 3600초
+2026-12-09 10:41:39.878 INFO  [6eb1666d-6bda-4310-8e43-2919fe68512a|-] kr.co.domains.vault.VaultSession - Vault 로그인에 성공했습니다. 10.0.0.12:8200 만료까지 3600초
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
